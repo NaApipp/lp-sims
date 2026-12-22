@@ -53,7 +53,7 @@ export default function ContactSection() {
 
     setLoading(true)
     try {
-      const res = await fetch('/api/konsultasi', {
+      const res = await fetch('https://api-sims-v2.vercel.app/api/message', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
