@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-plus-jakarta-sans: 'Plus Jakarta Sans', sans-serif;
+    --font-inter: 'Inter', sans-serif;
+    --font-jetbrains-mono: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@keyframes enterUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatWindow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes barGrow {
+  from {
+    opacity: 0;
+    transform: scaleY(0.15);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+.animate-enter {
+  animation: enterUp 450ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-enter-delay-1 {
+  animation: enterUp 450ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both;
+}
+
+.animate-enter-delay-2 {
+  animation: enterUp 500ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+}
+
+.macos-window-shadow {
+  box-shadow:
+    0 28px 64px -16px rgba(15, 23, 42, 0.14),
+    0 10px 24px -10px rgba(15, 23, 42, 0.08),
+    0 0 0 1px rgba(226, 232, 240, 0.9);
+}
+
+.macos-float {
+  animation: floatWindow 6.5s ease-in-out infinite;
+}
+
+.chart-bar {
+  transform-origin: bottom;
+  animation: barGrow 550ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter,
+  .animate-enter-delay-1,
+  .animate-enter-delay-2,
+  .macos-float,
+  .chart-bar {
+    animation: none !important;
+  }
+}

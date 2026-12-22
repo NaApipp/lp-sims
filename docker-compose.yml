@@ -1,0 +1,50 @@
+name: sims
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sims-app
+    ports:
+      - "${APP_PORT:-4322}:3000"
+    environment:
+      - MONGODB_URI=mongodb://sims_user:sims_password@mongo:27017/sims?authSource=admin
+      - AUTH_SECRET=${AUTH_SECRET}
+      - AUTH_URL=http://localhost:${APP_PORT:-4322}
+      - ADMIN_EMAIL=${ADMIN_EMAIL}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - APP_PORT=3000
+      - NEXTAUTH_URL=http://localhost:${APP_PORT:-4322}
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - sims-network
+
+  mongo:
+    image: mongo:7.0
+    container_name: sims-mongo
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=sims_user
+      - MONGO_INITDB_ROOT_PASSWORD=sims_password
+      - MONGO_INITDB_DATABASE=sims
+    volumes:
+      - sims_mongo_data:/data/db
+    restart: unless-stopped
+    networks:
+      - sims-network
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.runCommand({ ping: 1 })", "--username", "sims_user", "--password", "sims_password", "--authDatabase", "admin"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  sims_mongo_data:
+
+networks:
+  sims-network:
+    driver: bridge
