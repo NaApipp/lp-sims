@@ -67,6 +67,16 @@ export async function POST(req: Request) {
       status: 'baru',
     })
 
+    try {
+      await fetch('https://api-sims.vercel.app/api/message', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(validated),
+      })
+    } catch (e) {
+      // Ignore external sync error
+    }
+
     return NextResponse.json(
       { message: 'Permintaan konsultasi berhasil disimpan' },
       { status: 201 }
