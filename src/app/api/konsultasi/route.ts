@@ -68,7 +68,7 @@ export async function POST(req: Request) {
     })
 
     try {
-      await fetch('api-sims-v2.vercel.app', {
+      await fetch('https://api-sims-v2.vercel.app/api/message', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(validated),
