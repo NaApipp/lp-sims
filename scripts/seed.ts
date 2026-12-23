@@ -1,6 +1,5 @@
 import mongoose from 'mongoose'
 import bcrypt from 'bcryptjs'
-import dbConnect from '@/lib/db'
 import User from '@/models/User'
 import ClassModel from '@/models/Class'
 import Student from '@/models/Student'
@@ -10,7 +9,7 @@ import Attendance from '@/models/Attendance'
 import Grade from '@/models/Grade'
 
 async function seed() {
-  await dbConnect()
+  
 
   const adminEmail = process.env.ADMIN_EMAIL || 'admin@sekolah.sch.id'
   const adminPassword = process.env.ADMIN_PASSWORD || 'admin123'

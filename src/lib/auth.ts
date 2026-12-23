@@ -1,6 +1,6 @@
 import NextAuth, { NextAuthOptions } from 'next-auth'
 import CredentialsProvider from 'next-auth/providers/credentials'
-import dbConnect from '@/lib/db'
+
 import User from '@/models/User'
 
 export const authOptions: NextAuthOptions = {
@@ -16,7 +16,6 @@ export const authOptions: NextAuthOptions = {
           throw new Error('Email dan password wajib diisi')
         }
 
-        await dbConnect()
 
         const user = await User.findOne({ email: credentials.email.toLowerCase() })
         if (!user) {

@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
-import dbConnect from '@/lib/db'
 import Consultation from '@/models/Consultation'
 
 const rateLimitMap = new Map<string, { count: number; reset: number }>()
@@ -57,7 +56,6 @@ export async function POST(req: Request) {
     // Validasi Zod
     const validated = schema.parse(body)
 
-    await dbConnect()
     await Consultation.create({
       namaLengkap: validated.nama_lengkap,
       namaSekolah: validated.nama_sekolah,
