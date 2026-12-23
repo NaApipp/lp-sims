@@ -136,7 +136,7 @@ export default function ContactSection() {
       : {};
 
   return (
-    <section className="mx-auto w-full max-w-2xl px-4 py-12">
+    <section id="kontak" className="mx-auto w-full max-w-2xl px-4 py-12 scroll-mt-20">
       <div className="rounded-2xl border border-black/10 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-zinc-900 sm:p-8">
         <div className="mb-6">
           <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
@@ -335,7 +335,7 @@ export default function ContactSection() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
+            className="w-full rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-on-primary transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isSubmitting ? "Mengirim..." : "Kirim Permintaan Konsultasi"}
           </button>
