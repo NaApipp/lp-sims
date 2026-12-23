@@ -13,6 +13,11 @@ interface ConsultationPayload {
     notes: string;
 }
 
+interface StatusState {
+    success_tittle?: string;
+    message: string;
+}
+
 export default function ContactSection() {
     const [fullName, setFullName] = useState("");
     const [contact, setContact] = useState("");
@@ -20,7 +25,7 @@ export default function ContactSection() {
     const [educationLevel, setEducationLevel] = useState("");
     const [notes, setNotes] = useState("");
 
-    const [status, setStatus] = useState<string | null>(null);
+    const [status, setStatus] = useState<StatusState | null>(null);
     const [statusType, setStatusType] = useState<"success" | "error" | "">("");
     const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -54,7 +59,9 @@ export default function ContactSection() {
                 !payload.educationLevel
             ) {
                 setStatusType("error");
-                setStatus("Mohon lengkapi seluruh data yang wajib diisi.");
+                setStatus({
+                    message: "Mohon lengkapi seluruh data yang wajib diisi.",
+                });
                 return;
             }
 
@@ -73,16 +80,18 @@ export default function ContactSection() {
 
             if (!res.ok) {
                 setStatusType("error");
-                setStatus(
-                    data.error || data.message || "Terjadi kesalahan"
-                );
+                setStatus({
+                    message: data.error || data.message || "Terjadi kesalahan",
+                });
                 return;
             }
 
             setStatusType("success");
-            setStatus(
-                "Permintaan konsultasi berhasil dikirim. Terima kasih!"
-            );
+            setStatus({
+                success_tittle: data.success_tittle,
+                message:
+                    data.message || "Permintaan konsultasi berhasil dikirim.",
+            });
 
             setFullName("");
             setContact("");
@@ -92,7 +101,9 @@ export default function ContactSection() {
         } catch (err) {
             console.error(err);
             setStatusType("error");
-            setStatus("Gagal mengirim permintaan konsultasi");
+            setStatus({
+                message: "Gagal mengirim permintaan konsultasi",
+            });
         } finally {
             submittingRef.current = false;
             setIsSubmitting(false);
@@ -234,7 +245,12 @@ export default function ContactSection() {
                                     : "border-red-200 bg-red-50 text-red-700 dark:border-red-900 dark:bg-red-950/30 dark:text-red-400"
                             }`}
                         >
-                            {status}
+                            {status.success_tittle && (
+                                <p className="font-semibold">
+                                    {status.success_tittle}
+                                </p>
+                            )}
+                            {status.message && <p>{status.message}</p>}
                         </div>
                     )}
 
