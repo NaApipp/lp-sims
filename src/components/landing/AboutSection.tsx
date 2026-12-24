@@ -39,19 +39,19 @@ const PILLARS = [
 
 export default function AboutSection() {
   return (
-    <section id="tentang" className="py-section-sm md:py-section-lg px-gutter-md md:px-page-margin bg-background scroll-mt-20">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+    <section id="tentang" className="py-16 md:py-20 bg-background scroll-mt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         <div className="lg:col-span-6 space-y-5">
-          <span className="inline-block rounded-full bg-primary-soft px-3 py-1 font-label text-label-xs font-semibold text-primary">
+          <span className="inline-block rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">
             Tentang Kami
           </span>
-          <h2 className="font-headline text-display-sm md:text-headline-lg font-bold text-text-primary leading-tight">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-text-primary leading-tight">
             Membangun ekosistem digital pendidikan yang rapi, terpadu, dan terpercaya.
           </h2>
-          <p className="font-body text-body-md text-text-secondary leading-relaxed">
+          <p className="text-sm md:text-base text-text-secondary leading-relaxed">
             SIMS (Sistem Informasi Manajemen Sekolah) dikembangkan oleh tim praktisi teknologi pendidikan Indonesia untuk menjawab tantangan administrasi sekolah yang masih tersebar di berbagai berkas terpisah.
           </p>
-          <p className="font-body text-body-md text-text-secondary leading-relaxed">
+          <p className="text-sm md:text-base text-text-secondary leading-relaxed">
             Kami percaya setiap sekolah—mulai dari jenjang SD, SMP, SMA, hingga SMK—berhak memiliki sistem kerja modern yang memudahkan tugas Tata Usaha, membantu Kepala Sekolah mengambil keputusan berbasis data, serta memberi pengalaman belajar yang transparan bagi guru dan siswa.
           </p>
 
@@ -64,10 +64,10 @@ export default function AboutSection() {
                     <Icon className="w-4 h-4" />
                   </span>
                   <div>
-                    <p className="font-label text-label-sm font-bold text-text-primary">
+                    <p className="text-sm font-semibold text-text-primary">
                       {item.title}
                     </p>
-                    <p className="font-body text-body-xs text-text-secondary leading-snug mt-0.5">
+                    <p className="text-xs text-text-secondary leading-snug mt-0.5">
                       {item.desc}
                     </p>
                   </div>
@@ -89,13 +89,13 @@ export default function AboutSection() {
                   <Icon className="w-5 h-5" />
                 </span>
                 <div>
-                  <p className="font-headline text-headline-md font-bold text-text-primary">
+                  <p className="text-2xl md:text-3xl font-bold tracking-tight text-text-primary">
                     {stat.value}
                   </p>
-                  <p className="font-label text-label-sm font-semibold text-text-primary mt-1">
+                  <p className="text-sm font-semibold text-text-primary mt-1">
                     {stat.label}
                   </p>
-                  <p className="font-body text-body-xs text-text-secondary mt-1.5 leading-relaxed">
+                  <p className="text-xs text-text-secondary mt-1.5 leading-relaxed">
                     {stat.desc}
                   </p>
                 </div>

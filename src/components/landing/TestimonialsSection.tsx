@@ -29,16 +29,16 @@ const TESTIMONIALS = [
 
 export default function TestimonialsSection() {
   return (
-    <section id="testimoni" className="py-section-sm md:py-section-lg px-gutter-md md:px-page-margin bg-background scroll-mt-20">
-      <div className="max-w-7xl mx-auto space-y-10">
+    <section id="testimoni" className="py-16 md:py-20 bg-background scroll-mt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="max-w-2xl mx-auto text-center space-y-3">
-          <span className="inline-block rounded-full bg-primary-soft px-3 py-1 font-label text-label-xs font-semibold text-primary">
+          <span className="inline-block rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">
             Testimoni Sekolah Mitra
           </span>
-          <h2 className="font-headline text-display-sm md:text-headline-lg font-bold text-text-primary leading-tight">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-text-primary leading-tight">
             Cerita nyata dari sekolah yang telah beralih ke SIMS.
           </h2>
-          <p className="font-body text-body-md text-text-secondary">
+          <p className="text-sm md:text-base text-text-secondary leading-relaxed">
             Dengarkan langsung pengalaman Kepala Sekolah, Operator TU, dan tim akademik setelah menerapkan SIMS dalam operasional harian.
           </p>
         </div>
@@ -58,20 +58,20 @@ export default function TestimonialsSection() {
                   </div>
                   <Quote className="w-5 h-5 text-blue-200" />
                 </div>
-                <p className="font-body text-body-sm text-text-secondary leading-relaxed">
+                <p className="text-sm text-text-secondary leading-relaxed">
                   &ldquo;{item.quote}&rdquo;
                 </p>
               </div>
 
               <div className="flex items-center gap-3 pt-4 border-t border-border">
-                <span className={`w-10 h-10 rounded-full font-label text-label-sm font-bold flex items-center justify-center shrink-0 ${item.badgeClass}`}>
+                <span className={`w-10 h-10 rounded-full text-sm font-bold flex items-center justify-center shrink-0 ${item.badgeClass}`}>
                   {item.initials}
                 </span>
                 <div>
-                  <p className="font-headline text-label-md font-bold text-text-primary">
+                  <p className="text-sm font-bold text-text-primary">
                     {item.name}
                   </p>
-                  <p className="font-body text-body-xs text-text-secondary">
+                  <p className="text-xs text-text-secondary">
                     {item.role}
                   </p>
                 </div>

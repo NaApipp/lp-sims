@@ -54,88 +54,90 @@ export default function FaqSection() {
   }, [query, category])
 
   return (
-    <section id="faq" className="py-section-sm md:py-section-lg px-gutter-md md:px-page-margin bg-surface-subtle/40 border-y border-border scroll-mt-20">
-      <div className="max-w-4xl mx-auto space-y-8">
-        <div className="text-center space-y-2.5">
-          <h2 className="font-headline text-display-sm md:text-headline-lg font-bold text-text-primary">
-            Punya Pertanyaan Seputar SIMS?
-          </h2>
-          <p className="font-body text-body-md text-text-secondary">
-            Temukan jawaban atas pertanyaan yang sering diajukan tentang sistem informasi manajemen sekolah SIMS.
-          </p>
-        </div>
-
-        <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
-          <div className="relative flex-1">
-            <Search className="w-4 h-4 text-text-secondary absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Cari pertanyaan seputar SIMS..."
-              className="w-full rounded-lg border border-border bg-surface pl-10 pr-4 py-2.5 text-body-sm text-text-primary"
-            />
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setCategory(cat)}
-                className={`px-3 py-2 rounded-lg font-label text-label-xs font-medium transition ${
-                  category === cat
-                    ? 'bg-primary text-on-primary'
-                    : 'bg-surface border border-border text-text-secondary hover:text-text-primary'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="space-y-3">
-          {filtered.map((item, idx) => {
-            const isOpen = openIndex === idx
-            return (
-              <div key={item.q} className="rounded-xl border border-border bg-surface overflow-hidden">
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  aria-expanded={isOpen}
-                  className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-headline text-title-sm font-semibold text-text-primary"
-                >
-                  <span>{item.q}</span>
-                  {isOpen ? (
-                    <Minus className="w-4 h-4 text-primary shrink-0" />
-                  ) : (
-                    <Plus className="w-4 h-4 text-text-secondary shrink-0" />
-                  )}
-                </button>
-                {isOpen && (
-                  <div className="px-5 pb-4 pt-1 border-t border-border/60 font-body text-body-sm text-text-secondary leading-relaxed">
-                    {item.a}
-                  </div>
-                )}
-              </div>
-            )
-          })}
-        </div>
-
-        <div className="rounded-2xl border border-border bg-surface px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div className="space-y-1">
-            <h3 className="font-headline text-title-sm font-bold text-text-primary">
-              Masih Punya Pertanyaan?
-            </h3>
-            <p className="font-body text-body-xs text-text-secondary">
-              Hubungi tim SIMS dan dapatkan informasi lebih lanjut mengenai solusi digital untuk pengelolaan sekolah Anda.
+    <section id="faq" className="py-16 md:py-20 bg-surface-subtle/40 border-y border-border scroll-mt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto space-y-8">
+          <div className="text-center space-y-2.5">
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-text-primary">
+              Punya Pertanyaan Seputar SIMS?
+            </h2>
+            <p className="text-sm md:text-base text-text-secondary leading-relaxed">
+              Temukan jawaban atas pertanyaan yang sering diajukan tentang sistem informasi manajemen sekolah SIMS.
             </p>
           </div>
-          <a
-            href="#kontak"
-            className="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-primary text-on-primary font-label text-label-xs font-semibold shrink-0 hover:opacity-95 transition"
-          >
-            Hubungi Tim Kami
-          </a>
+
+          <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 text-text-secondary absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Cari pertanyaan seputar SIMS..."
+                className="w-full rounded-lg border border-border bg-surface pl-10 pr-4 py-2.5 text-sm text-text-primary"
+              />
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {CATEGORIES.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setCategory(cat)}
+                  className={`px-3 py-2 rounded-lg text-xs font-medium transition ${
+                    category === cat
+                      ? 'bg-primary text-on-primary'
+                      : 'bg-surface border border-border text-text-secondary hover:text-text-primary'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            {filtered.map((item, idx) => {
+              const isOpen = openIndex === idx
+              return (
+                <div key={item.q} className="rounded-xl border border-border bg-surface overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setOpenIndex(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                    className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 text-base font-semibold text-text-primary"
+                  >
+                    <span>{item.q}</span>
+                    {isOpen ? (
+                      <Minus className="w-4 h-4 text-primary shrink-0" />
+                    ) : (
+                      <Plus className="w-4 h-4 text-text-secondary shrink-0" />
+                    )}
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-4 pt-1 border-t border-border/60 text-sm text-text-secondary leading-relaxed">
+                      {item.a}
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+
+          <div className="rounded-2xl border border-border bg-surface p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="space-y-1">
+              <h3 className="text-lg font-bold text-text-primary">
+                Masih Punya Pertanyaan?
+              </h3>
+              <p className="text-sm text-text-secondary">
+                Hubungi tim SIMS dan dapatkan informasi lebih lanjut mengenai solusi digital untuk pengelolaan sekolah Anda.
+              </p>
+            </div>
+            <a
+              href="#kontak"
+              className="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-primary text-on-primary text-xs font-semibold shrink-0 hover:opacity-95 transition"
+            >
+              Hubungi Tim Kami
+            </a>
+          </div>
         </div>
       </div>
     </section>

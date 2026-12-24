@@ -20,13 +20,13 @@ const FEATURES = [
 
 export default function Features() {
   return (
-    <section id="fitur" className="py-section-sm md:py-section-lg px-gutter-md md:px-page-margin bg-background scroll-mt-20">
-      <div className="max-w-7xl mx-auto space-y-8">
+    <section id="fitur" className="py-16 md:py-20 bg-background scroll-mt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="max-w-2xl space-y-2.5">
-          <h2 className="font-headline text-display-sm md:text-headline-lg font-bold text-text-primary leading-tight">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-text-primary leading-tight">
             Dirancang untuk kecepatan kerja tim akademik.
           </h2>
-          <p className="font-body text-body-md text-text-secondary leading-relaxed">
+          <p className="text-sm md:text-base text-text-secondary leading-relaxed">
             Setiap modul SIMS mengeliminasi pekerjaan administratif berulang sehingga kepala sekolah dan guru dapat berfokus pada kualitas pembelajaran.
           </p>
         </div>
@@ -42,10 +42,10 @@ export default function Features() {
                 <span className="w-10 h-10 rounded-lg bg-primary-soft text-primary flex items-center justify-center">
                   <Icon className="w-5 h-5" />
                 </span>
-                <h3 className="font-headline text-title-md font-bold text-text-primary">
+                <h3 className="text-lg font-bold text-text-primary">
                   {item.title}
                 </h3>
-                <p className="font-body text-body-sm text-text-secondary leading-relaxed">
+                <p className="text-sm text-text-secondary leading-relaxed">
                   {item.desc}
                 </p>
               </article>

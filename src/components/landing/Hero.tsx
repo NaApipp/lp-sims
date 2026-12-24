@@ -5,10 +5,6 @@ import { Check } from 'lucide-react'
 export default function Hero() {
   return (
     <div className="lg:col-span-5 flex flex-col items-start text-left gap-gutter-md animate-enter">
-      <span className="inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded-full bg-primary-soft text-on-primary-soft border border-border">
-        <span className="w-2 h-2 rounded-full bg-primary inline-block" />
-        <span className="font-label text-label-sm">SIMS Desktop Experience 4.2</span>
-      </span>
 
       <h1 className="font-headline text-display-lg-mobile md:text-headline-lg xl:text-display-lg text-text-primary text-balance">
         Kelola seluruh operasional sekolah dalam satu ruang kerja modern.

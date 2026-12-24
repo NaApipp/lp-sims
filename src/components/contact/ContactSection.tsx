@@ -87,15 +87,15 @@ export default function ContactSection() {
   return (
     <section
       id="kontak"
-      className="py-section-sm md:py-section-lg px-gutter-md md:px-page-margin bg-background scroll-mt-20"
+      className="py-16 md:py-20 bg-background scroll-mt-20"
     >
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div className="lg:col-span-5 space-y-6">
           <div className="space-y-2.5">
-            <h2 className="font-headline text-display-sm md:text-headline-md font-bold text-text-primary leading-tight">
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-text-primary leading-tight">
               Diskusikan Kebutuhan Digitalisasi Sekolah Anda
             </h2>
-            <p className="font-body text-body-sm text-text-secondary leading-relaxed">
+            <p className="text-sm md:text-base text-text-secondary leading-relaxed">
               Kami siap membantu sekolah Anda menemukan solusi Sistem Informasi Manajemen Sekolah yang sesuai dengan kebutuhan administrasi dan operasional pendidikan.
             </p>
           </div>
@@ -103,30 +103,30 @@ export default function ContactSection() {
           <div className="divide-y divide-border border-t border-b border-border">
             <div className="py-4 flex items-start gap-3">
               <MessageSquare className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-              <div className="text-body-xs">
-                <p className="font-label text-text-secondary">Whatsapp</p>
-                <p className="font-label font-semibold text-text-primary mt-0.5">[Nomor Whatsapp Resmi]</p>
+              <div className="text-xs">
+                <p className="font-medium text-text-secondary">Whatsapp</p>
+                <p className="font-semibold text-text-primary mt-0.5">[Nomor Whatsapp Resmi]</p>
               </div>
             </div>
             <div className="py-4 flex items-start gap-3">
               <Mail className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-              <div className="text-body-xs">
-                <p className="font-label text-text-secondary">Email</p>
-                <p className="font-label font-semibold text-text-primary mt-0.5">[Alamat Email Resmi]</p>
+              <div className="text-xs">
+                <p className="font-medium text-text-secondary">Email</p>
+                <p className="font-semibold text-text-primary mt-0.5">[Alamat Email Resmi]</p>
               </div>
             </div>
             <div className="py-4 flex items-start gap-3">
               <MapPin className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-              <div className="text-body-xs">
-                <p className="font-label text-text-secondary">Alamat</p>
-                <p className="font-label font-semibold text-text-primary mt-0.5">[Alamat Perusahaan]</p>
+              <div className="text-xs">
+                <p className="font-medium text-text-secondary">Alamat</p>
+                <p className="font-semibold text-text-primary mt-0.5">[Alamat Perusahaan]</p>
               </div>
             </div>
             <div className="py-4 flex items-start gap-3">
               <Clock className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-              <div className="text-body-xs">
-                <p className="font-label text-text-secondary">Jam Operasional</p>
-                <p className="font-label font-semibold text-text-primary mt-0.5">[Jam Operasional]</p>
+              <div className="text-xs">
+                <p className="font-medium text-text-secondary">Jam Operasional</p>
+                <p className="font-semibold text-text-primary mt-0.5">[Jam Operasional]</p>
               </div>
             </div>
           </div>
@@ -137,40 +137,40 @@ export default function ContactSection() {
           className="lg:col-span-7 rounded-2xl border border-border bg-surface p-6 md:p-8 space-y-4"
         >
           <div className="space-y-1">
-            <h3 className="font-headline text-title-md font-bold text-text-primary">
+            <h3 className="text-lg font-bold text-text-primary">
               Formulir Permintaan Konsultasi
             </h3>
-            <p className="font-body text-body-xs text-text-secondary">
+            <p className="text-sm text-text-secondary">
               Lengkapi detail institusi Anda agar tim kami dapat menyiapkan sesi demo yang relevan.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <label className="space-y-1.5 text-body-xs font-label font-semibold text-text-primary">
+            <label className="space-y-1.5 text-xs font-semibold text-text-primary">
               <span>Nama Lengkap *</span>
               <input
                 name="fullName"
                 required
                 placeholder="Contoh: Drs. Hendra Wijaya"
-                className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-body-sm font-normal text-text-primary"
+                className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm font-normal text-text-primary"
               />
             </label>
-            <label className="space-y-1.5 text-body-xs font-label font-semibold text-text-primary">
+            <label className="space-y-1.5 text-xs font-semibold text-text-primary">
               <span>Nama Sekolah atau Institusi *</span>
               <input
                 name="schoolName"
                 required
                 placeholder="Contoh: SMA Negeri 1 Nusantara"
-                className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-body-sm font-normal text-text-primary"
+                className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm font-normal text-text-primary"
               />
             </label>
-            <label className="space-y-1.5 text-body-xs font-label font-semibold text-text-primary">
+            <label className="space-y-1.5 text-xs font-semibold text-text-primary">
               <span>Jenjang Pendidikan *</span>
               <select
                 name="educationLevel"
                 required
                 defaultValue=""
-                className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-body-sm font-normal text-text-primary"
+                className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm font-normal text-text-primary"
               >
                 <option value="" disabled>Pilih jenjang pendidikan</option>
                 <option value="SD">SD / MI</option>
@@ -180,25 +180,25 @@ export default function ContactSection() {
                 <option value="YAYASAN">Yayasan</option>
               </select>
             </label>
-            <label className="space-y-1.5 text-body-xs font-label font-semibold text-text-primary">
+            <label className="space-y-1.5 text-xs font-semibold text-text-primary">
               <span>Email atau Nomor WhatsApp *</span>
               <input
                 name="contact"
                 required
                 placeholder="Contoh: 081234567890"
-                className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-body-sm font-normal text-text-primary"
+                className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm font-normal text-text-primary"
               />
             </label>
           </div>
 
-          <label className="block space-y-1.5 text-body-xs font-label font-semibold text-text-primary">
+          <label className="block space-y-1.5 text-xs font-semibold text-text-primary">
             <span>Pesan atau Kebutuhan Konsultasi *</span>
             <textarea
               name="notes"
               rows={4}
               required
               placeholder="Ceritakan jumlah siswa, modul yang dibutuhkan, atau target jadwal implementasi..."
-              className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-body-sm font-normal text-text-primary"
+              className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm font-normal text-text-primary"
             />
           </label>
 
@@ -206,7 +206,7 @@ export default function ContactSection() {
             <button
               type="submit"
               disabled={status === 'loading'}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-label text-label-sm font-semibold text-on-primary hover:opacity-95 disabled:opacity-60 transition"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary hover:opacity-95 disabled:opacity-60 transition"
             >
               <Send className="w-4 h-4" />
               {status === 'loading' ? 'Mengirim...' : 'Kirim Permintaan Konsultasi'}
@@ -216,13 +216,13 @@ export default function ContactSection() {
           {feedbackMessage && (
             <div
               role="status"
-              className={`rounded-lg border px-4 py-3 text-body-xs ${
+              className={`rounded-lg border px-4 py-3 text-xs ${
                 status === 'success'
                   ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
                   : 'border-red-200 bg-red-50 text-red-800'
               }`}
             >
-              {feedbackTitle && <p className="font-label font-semibold">{feedbackTitle}</p>}
+              {feedbackTitle && <p className="font-semibold">{feedbackTitle}</p>}
               <p className="mt-0.5">{feedbackMessage}</p>
             </div>
           )}
