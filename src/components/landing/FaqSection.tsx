@@ -1,63 +1,99 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { ChevronDown, Search } from 'lucide-react'
+import { Search, Plus, Minus } from 'lucide-react'
 
-const FAQS = [
+type Category = 'Semua' | 'Umum' | 'Fitur & Data' | 'Uji Coba & Demo'
+
+const FAQ_ITEMS: Array<{
+  q: string
+  a: string
+  category: Exclude<Category, 'Semua'>
+}> = [
   {
+    category: 'Umum',
     q: 'Apa itu SIMS dan siapa saja yang menggunakannya?',
-    a: 'SIMS adalah platform manajemen sekolah untuk kepala sekolah, tata usaha, guru, wali kelas, dan yayasan.',
+    a: 'SIMS adalah Sistem Informasi Manajemen Sekolah berbasis web yang digunakan oleh Kepala Sekolah, Tata Usaha/Operator, Guru, Wali Kelas, Siswa, serta Yayasan untuk mengelola operasional harian.',
   },
   {
+    category: 'Fitur & Data',
     q: 'Modul apa saja yang tersedia di SIMS?',
-    a: 'Mencakup pendataan siswa & guru, jadwal, presensi harian, penilaian, rapor digital, serta laporan eksekutif.',
+    a: 'Mencakup data induk siswa & guru, presensi harian/per jam pelajaran, jadwal anti-bentrok, penilaian & rapor digital, pengumuman sekolah, serta analitik laporan eksekutif.',
   },
   {
-    q: 'Apakah data Dapodik yang sudah ada bisa diintegrasikan?',
-    a: 'Ya, tim implementasi mendampingi proses migrasi dan sinkronisasi data agar tidak ada input ganda.',
+    category: 'Fitur & Data',
+    q: 'Apakah data Dapodik yang sudah ada bisa dipindahkan?',
+    a: 'Ya. Tim implementasi membantu proses pemetaan dan migrasi data awal dari format spreadsheet/Dapodik sehingga sekolah tidak perlu input ulang dari nol.',
   },
   {
-    q: 'Apakah akses pengguna bisa dibatasi per peran?',
-    a: 'Tersedia kontrol hak akses berbasis peran (admin, kepala sekolah, kurikulum, wali kelas, dan guru mapel).',
+    category: 'Uji Coba & Demo',
+    q: 'Apakah tersedia uji coba gratis dan demo sistem?',
+    a: 'Tersedia uji coba penuh selama 14 hari beserta sesi demo terpandu bersama tim kami untuk menyesuaikan alur kerja sekolah Anda.',
   },
   {
+    category: 'Uji Coba & Demo',
     q: 'Bagaimana cara mulai menggunakan SIMS di sekolah kami?',
-    a: 'Jadwalkan sesi konsultasi singkat, ikuti uji coba 14 hari, lalu lakukan pendampingan migrasi data.',
+    a: 'Klik tombol Jadwalkan Demo atau isi Formulir Permintaan Konsultasi di bagian bawah; tim kami akan menyiapkan ruang demo dan rencana migrasi.',
   },
 ]
 
+const CATEGORIES: Category[] = ['Semua', 'Umum', 'Fitur & Data', 'Uji Coba & Demo']
+
 export default function FaqSection() {
   const [query, setQuery] = useState('')
+  const [category, setCategory] = useState<Category>('Semua')
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    if (!q) return FAQS
-    return FAQS.filter((item) => item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q))
-  }, [query])
+    return FAQ_ITEMS.filter((item) => {
+      const matchCat = category === 'Semua' || item.category === category
+      const matchQuery = !q || item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q)
+      return matchCat && matchQuery
+    })
+  }, [query, category])
 
   return (
-    <section id="faq" className="py-section-sm md:py-section-lg px-gutter-md md:px-page-margin bg-surface-subtle/50">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-8">
-          <h2 className="font-headline text-headline-lg text-text-primary">Punya Pertanyaan Seputar SIMS?</h2>
-          <p className="mt-2 font-body text-body-md text-text-secondary">
-            Temukan jawaban atas pertanyaan yang sering diajukan tentang sistem manajemen sekolah SIMS.
+    <section id="faq" className="py-section-sm md:py-section-lg px-gutter-md md:px-page-margin bg-surface-subtle/40 border-y border-border scroll-mt-20">
+      <div className="max-w-4xl mx-auto space-y-8">
+        <div className="text-center space-y-2.5">
+          <h2 className="font-headline text-display-sm md:text-headline-lg font-bold text-text-primary">
+            Punya Pertanyaan Seputar SIMS?
+          </h2>
+          <p className="font-body text-body-md text-text-secondary">
+            Temukan jawaban atas pertanyaan yang sering diajukan tentang sistem informasi manajemen sekolah SIMS.
           </p>
         </div>
 
-        <label className="relative block mb-4">
-          <Search className="w-4 h-4 text-text-secondary absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Cari pertanyaan atau topik..."
-            className="w-full rounded-lg border border-border bg-surface pl-10 pr-4 py-2.5 text-body-sm text-text-primary outline-none focus:border-primary"
-          />
-        </label>
+        <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+          <div className="relative flex-1">
+            <Search className="w-4 h-4 text-text-secondary absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Cari pertanyaan seputar SIMS..."
+              className="w-full rounded-lg border border-border bg-surface pl-10 pr-4 py-2.5 text-body-sm text-text-primary"
+            />
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setCategory(cat)}
+                className={`px-3 py-2 rounded-lg font-label text-label-xs font-medium transition ${
+                  category === cat
+                    ? 'bg-primary text-on-primary'
+                    : 'bg-surface border border-border text-text-secondary hover:text-text-primary'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </div>
 
-        <div className="space-y-2.5">
+        <div className="space-y-3">
           {filtered.map((item, idx) => {
             const isOpen = openIndex === idx
             return (
@@ -66,25 +102,38 @@ export default function FaqSection() {
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-label text-label-lg text-text-primary cursor-pointer"
+                  className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-headline text-title-sm font-semibold text-text-primary"
                 >
                   <span>{item.q}</span>
-                  <ChevronDown className={`w-4 h-4 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                  {isOpen ? (
+                    <Minus className="w-4 h-4 text-primary shrink-0" />
+                  ) : (
+                    <Plus className="w-4 h-4 text-text-secondary shrink-0" />
+                  )}
                 </button>
-                {isOpen && <div className="px-5 pb-4 text-body-sm text-text-secondary">{item.a}</div>}
+                {isOpen && (
+                  <div className="px-5 pb-4 pt-1 border-t border-border/60 font-body text-body-sm text-text-secondary leading-relaxed">
+                    {item.a}
+                  </div>
+                )}
               </div>
             )
           })}
         </div>
 
-        <div className="mt-6 rounded-xl border border-border bg-surface p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h3 className="font-headline text-title-md text-text-primary">Masih Punya Pertanyaan?</h3>
-            <p className="text-body-sm text-text-secondary">
-              Konsultasikan SIMS dan kebutuhan informasi awal mengenai alur kerja atau pengadaan sekolah Anda.
+        <div className="rounded-2xl border border-border bg-surface px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="space-y-1">
+            <h3 className="font-headline text-title-sm font-bold text-text-primary">
+              Masih Punya Pertanyaan?
+            </h3>
+            <p className="font-body text-body-xs text-text-secondary">
+              Hubungi tim SIMS dan dapatkan informasi lebih lanjut mengenai solusi digital untuk pengelolaan sekolah Anda.
             </p>
           </div>
-          <a href="#kontak" className="shrink-0 rounded-md bg-primary px-4 py-2.5 font-label text-label-lg text-on-primary">
+          <a
+            href="#kontak"
+            className="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-primary text-on-primary font-label text-label-xs font-semibold shrink-0 hover:opacity-95 transition"
+          >
             Hubungi Tim Kami
           </a>
         </div>

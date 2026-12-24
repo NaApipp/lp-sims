@@ -1,346 +1,233 @@
-"use client";
+'use client'
 
-import { useRef, useState } from "react";
+import { FormEvent, useState } from 'react'
+import { MessageSquare, Mail, MapPin, Clock, Send } from 'lucide-react'
 
-const EDUCATION_LEVELS = ["SD", "SMP", "SMA"] as const;
+const API_ENDPOINT = 'https://api-sims-v2.vercel.app/api/message'
 
-interface ConsultationPayload {
-  fullName: string;
-  contact: string;
-  schoolName: string;
-  educationLevel: string;
-  notes: string;
+interface CreateMessagePayload {
+  fullName: string
+  contact: string
+  schoolName: string
+  educationLevel: string
+  notes: string
 }
 
-interface FieldError {
-  field: string;
-  message: string;
+interface ApiValidationError {
+  field?: string
+  message?: string
 }
 
-interface StatusState {
-  message_tittle?: string;
-  errors?: FieldError[];
-  message?: string;
+interface CreateMessageResponse {
+  success?: boolean
+  message_tittle?: string
+  message?: string
+  errors?: ApiValidationError[]
 }
 
 export default function ContactSection() {
-  const [fullName, setFullName] = useState("");
-  const [contact, setContact] = useState("");
-  const [schoolName, setSchoolName] = useState("");
-  const [educationLevel, setEducationLevel] = useState("");
-  const [notes, setNotes] = useState("");
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
+  const [feedbackTitle, setFeedbackTitle] = useState('')
+  const [feedbackMessage, setFeedbackMessage] = useState('')
 
-  const [status, setStatus] = useState<StatusState | null>(null);
-  const [statusType, setStatusType] = useState<"success" | "error" | "">("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    setStatus('loading')
+    setFeedbackTitle('')
+    setFeedbackMessage('')
 
-  const submittingRef = useRef(false);
+    const form = e.currentTarget
+    const data = new FormData(form)
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    if (submittingRef.current) return;
-
-    submittingRef.current = true;
-    setIsSubmitting(true);
-    setStatus(null);
-    setStatusType("");
+    const payload: CreateMessagePayload = {
+      fullName: String(data.get('fullName') ?? '').trim(),
+      contact: String(data.get('contact') ?? '').trim(),
+      schoolName: String(data.get('schoolName') ?? '').trim(),
+      educationLevel: String(data.get('educationLevel') ?? '').trim(),
+      notes: String(data.get('notes') ?? '').trim(),
+    }
 
     try {
-      const payload: ConsultationPayload = {
-        fullName: fullName.trim(),
-        contact: contact.trim(),
-        schoolName: schoolName.trim(),
-        educationLevel: educationLevel.trim(),
-        notes: notes.trim(),
-      };
-
-      if (
-        !payload.fullName ||
-        !payload.contact ||
-        !payload.schoolName ||
-        !payload.educationLevel
-      ) {
-        setStatusType("error");
-        setStatus({
-          message: "Mohon lengkapi seluruh data yang wajib diisi.",
-        });
-        return;
-      }
-
-      const res = await fetch("https://api-sims-v2.vercel.app/api/message", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+      const res = await fetch(API_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
-      });
+      })
 
-      const data = await res.json().catch(() => ({}));
+      const body = (await res.json().catch(() => null)) as CreateMessageResponse | null
 
-      if (!res.ok || data.success === false) {
-        const errorsList: FieldError[] | undefined = Array.isArray(data.errors)
-          ? data.errors.filter(
-              (item: unknown): item is FieldError =>
-                typeof item === "object" &&
-                item !== null &&
-                "message" in item &&
-                typeof (item as FieldError).message === "string"
-            )
-          : undefined;
+      if (!res.ok || body?.success === false) {
+        const detail =
+          body?.errors
+            ?.map((item) => item.message)
+            .filter(Boolean)
+            .join(' ') ||
+          body?.message ||
+          'Validasi gagal atau field wajib belum lengkap.'
 
-        setStatusType("error");
-        setStatus({
-          message_tittle: data.message_tittle,
-          errors: errorsList,
-          message: !errorsList?.length
-            ? data.error ||
-              data.message ||
-              (typeof data.errors === "string" ? data.errors : undefined) ||
-              "Terjadi kesalahan"
-            : data.message,
-        });
-        return;
+        setStatus('error')
+        setFeedbackTitle(body?.message_tittle ?? 'Pengiriman Gagal')
+        setFeedbackMessage(detail)
+        return
       }
 
-      setStatusType("success");
-      setStatus({
-        message_tittle: data.message_tittle,
-        message: data.message || "Permintaan konsultasi berhasil dikirim.",
-      });
-
-      setFullName("");
-      setContact("");
-      setSchoolName("");
-      setEducationLevel("");
-      setNotes("");
-    } catch (err) {
-      console.error(err);
-      setStatusType("error");
-      setStatus({
-        message: "Gagal mengirim permintaan konsultasi",
-      });
-    } finally {
-      submittingRef.current = false;
-      setIsSubmitting(false);
+      setStatus('success')
+      setFeedbackTitle(body?.message_tittle ?? 'Permintaan berhasil dikirim!')
+      setFeedbackMessage(
+        body?.message ?? 'Terima kasih. Tim kami akan segera menghubungi Anda.'
+      )
+      form.reset()
+    } catch {
+      setStatus('error')
+      setFeedbackTitle('Koneksi Bermasalah')
+      setFeedbackMessage('Gagal terhubung ke server. Silakan coba lagi beberapa saat lagi.')
     }
-  };
-
-  const fieldErrors: Record<string, string> =
-    statusType === "error" && status?.errors
-      ? Object.fromEntries(
-          status.errors
-            .filter((err) => err.field)
-            .map((err) => [err.field, err.message])
-        )
-      : {};
+  }
 
   return (
-    <section id="kontak" className="mx-auto w-full max-w-2xl px-4 py-12 scroll-mt-20">
-      <div className="rounded-2xl border border-black/10 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-zinc-900 sm:p-8">
-        <div className="mb-6">
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-            Konsultasi Implementasi SIMS
-          </h1>
+    <section
+      id="kontak"
+      className="py-section-sm md:py-section-lg px-gutter-md md:px-page-margin bg-background scroll-mt-20"
+    >
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="lg:col-span-5 space-y-6">
+          <div className="space-y-2.5">
+            <h2 className="font-headline text-display-sm md:text-headline-md font-bold text-text-primary leading-tight">
+              Diskusikan Kebutuhan Digitalisasi Sekolah Anda
+            </h2>
+            <p className="font-body text-body-sm text-text-secondary leading-relaxed">
+              Kami siap membantu sekolah Anda menemukan solusi Sistem Informasi Manajemen Sekolah yang sesuai dengan kebutuhan administrasi dan operasional pendidikan.
+            </p>
+          </div>
 
-          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-            Isi formulir berikut untuk menjadwalkan konsultasi bagi sekolah
-            Anda.
-          </p>
+          <div className="divide-y divide-border border-t border-b border-border">
+            <div className="py-4 flex items-start gap-3">
+              <MessageSquare className="w-4 h-4 text-primary mt-0.5 shrink-0" />
+              <div className="text-body-xs">
+                <p className="font-label text-text-secondary">Whatsapp</p>
+                <p className="font-label font-semibold text-text-primary mt-0.5">[Nomor Whatsapp Resmi]</p>
+              </div>
+            </div>
+            <div className="py-4 flex items-start gap-3">
+              <Mail className="w-4 h-4 text-primary mt-0.5 shrink-0" />
+              <div className="text-body-xs">
+                <p className="font-label text-text-secondary">Email</p>
+                <p className="font-label font-semibold text-text-primary mt-0.5">[Alamat Email Resmi]</p>
+              </div>
+            </div>
+            <div className="py-4 flex items-start gap-3">
+              <MapPin className="w-4 h-4 text-primary mt-0.5 shrink-0" />
+              <div className="text-body-xs">
+                <p className="font-label text-text-secondary">Alamat</p>
+                <p className="font-label font-semibold text-text-primary mt-0.5">[Alamat Perusahaan]</p>
+              </div>
+            </div>
+            <div className="py-4 flex items-start gap-3">
+              <Clock className="w-4 h-4 text-primary mt-0.5 shrink-0" />
+              <div className="text-body-xs">
+                <p className="font-label text-text-secondary">Jam Operasional</p>
+                <p className="font-label font-semibold text-text-primary mt-0.5">[Jam Operasional]</p>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="space-y-4">
-          <div>
-            <label
-              htmlFor="fullName"
-              className="mb-1.5 block text-sm font-medium text-zinc-800 dark:text-zinc-200"
-            >
-              Nama Lengkap
-            </label>
-
-            <input
-              id="fullName"
-              name="fullName"
-              type="text"
-              required
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              placeholder="Siti Aminah"
-              aria-invalid={Boolean(fieldErrors.fullName)}
-              className={`w-full rounded-lg border bg-transparent px-3.5 py-2 text-sm text-zinc-900 outline-none dark:text-zinc-100 ${
-                fieldErrors.fullName
-                  ? "border-red-500 focus:border-red-600 dark:border-red-500"
-                  : "border-zinc-300 focus:border-zinc-900 dark:border-zinc-700 dark:focus:border-zinc-300"
-              }`}
-            />
-            {fieldErrors.fullName && (
-              <p className="mt-1 text-xs text-red-600 dark:text-red-400">
-                {fieldErrors.fullName}
-              </p>
-            )}
+        <form
+          onSubmit={handleSubmit}
+          className="lg:col-span-7 rounded-2xl border border-border bg-surface p-6 md:p-8 space-y-4"
+        >
+          <div className="space-y-1">
+            <h3 className="font-headline text-title-md font-bold text-text-primary">
+              Formulir Permintaan Konsultasi
+            </h3>
+            <p className="font-body text-body-xs text-text-secondary">
+              Lengkapi detail institusi Anda agar tim kami dapat menyiapkan sesi demo yang relevan.
+            </p>
           </div>
 
-          <div>
-            <label
-              htmlFor="contact"
-              className="mb-1.5 block text-sm font-medium text-zinc-800 dark:text-zinc-200"
-            >
-              Kontak (WhatsApp / Telepon / Email)
-            </label>
-
-            <input
-              id="contact"
-              name="contact"
-              type="text"
-              required
-              value={contact}
-              onChange={(e) => setContact(e.target.value)}
-              placeholder="081234567890"
-              aria-invalid={Boolean(fieldErrors.contact)}
-              className={`w-full rounded-lg border bg-transparent px-3.5 py-2 text-sm text-zinc-900 outline-none dark:text-zinc-100 ${
-                fieldErrors.contact
-                  ? "border-red-500 focus:border-red-600 dark:border-red-500"
-                  : "border-zinc-300 focus:border-zinc-900 dark:border-zinc-700 dark:focus:border-zinc-300"
-              }`}
-            />
-            {fieldErrors.contact && (
-              <p className="mt-1 text-xs text-red-600 dark:text-red-400">
-                {fieldErrors.contact}
-              </p>
-            )}
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="schoolName"
-                className="mb-1.5 block text-sm font-medium text-zinc-800 dark:text-zinc-200"
-              >
-                Nama Sekolah
-              </label>
-
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label className="space-y-1.5 text-body-xs font-label font-semibold text-text-primary">
+              <span>Nama Lengkap *</span>
               <input
-                id="schoolName"
-                name="schoolName"
-                type="text"
+                name="fullName"
                 required
-                value={schoolName}
-                onChange={(e) => setSchoolName(e.target.value)}
-                placeholder="SMA Negeri 1 Jakarta"
-                aria-invalid={Boolean(fieldErrors.schoolName)}
-                className={`w-full rounded-lg border bg-transparent px-3.5 py-2 text-sm text-zinc-900 outline-none dark:text-zinc-100 ${
-                  fieldErrors.schoolName
-                    ? "border-red-500 focus:border-red-600 dark:border-red-500"
-                    : "border-zinc-300 focus:border-zinc-900 dark:border-zinc-700 dark:focus:border-zinc-300"
-                }`}
+                placeholder="Contoh: Drs. Hendra Wijaya"
+                className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-body-sm font-normal text-text-primary"
               />
-              {fieldErrors.schoolName && (
-                <p className="mt-1 text-xs text-red-600 dark:text-red-400">
-                  {fieldErrors.schoolName}
-                </p>
-              )}
-            </div>
-
-            <div>
-              <label
-                htmlFor="educationLevel"
-                className="mb-1.5 block text-sm font-medium text-zinc-800 dark:text-zinc-200"
-              >
-                Jenjang Pendidikan
-              </label>
-
+            </label>
+            <label className="space-y-1.5 text-body-xs font-label font-semibold text-text-primary">
+              <span>Nama Sekolah atau Institusi *</span>
+              <input
+                name="schoolName"
+                required
+                placeholder="Contoh: SMA Negeri 1 Nusantara"
+                className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-body-sm font-normal text-text-primary"
+              />
+            </label>
+            <label className="space-y-1.5 text-body-xs font-label font-semibold text-text-primary">
+              <span>Jenjang Pendidikan *</span>
               <select
-                id="educationLevel"
                 name="educationLevel"
                 required
-                value={educationLevel}
-                onChange={(e) => setEducationLevel(e.target.value)}
-                aria-invalid={Boolean(fieldErrors.educationLevel)}
-                className={`w-full rounded-lg border bg-white px-3.5 py-2 text-sm text-zinc-900 outline-none dark:bg-zinc-900 dark:text-zinc-100 ${
-                  fieldErrors.educationLevel
-                    ? "border-red-500 focus:border-red-600 dark:border-red-500"
-                    : "border-zinc-300 focus:border-zinc-900 dark:border-zinc-700"
-                }`}
+                defaultValue=""
+                className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-body-sm font-normal text-text-primary"
               >
-                <option value="" disabled>
-                  Pilih jenjang
-                </option>
-
-                {EDUCATION_LEVELS.map((level) => (
-                  <option key={level} value={level}>
-                    {level}
-                  </option>
-                ))}
+                <option value="" disabled>Pilih jenjang pendidikan</option>
+                <option value="SD">SD / MI</option>
+                <option value="SMP">SMP / MTs</option>
+                <option value="SMA">SMA / MA</option>
+                <option value="SMK">SMK</option>
+                <option value="YAYASAN">Yayasan</option>
               </select>
-              {fieldErrors.educationLevel && (
-                <p className="mt-1 text-xs text-red-600 dark:text-red-400">
-                  {fieldErrors.educationLevel}
-                </p>
-              )}
-            </div>
+            </label>
+            <label className="space-y-1.5 text-body-xs font-label font-semibold text-text-primary">
+              <span>Email atau Nomor WhatsApp *</span>
+              <input
+                name="contact"
+                required
+                placeholder="Contoh: 081234567890"
+                className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-body-sm font-normal text-text-primary"
+              />
+            </label>
           </div>
 
-          <div>
-            <label
-              htmlFor="notes"
-              className="mb-1.5 block text-sm font-medium text-zinc-800 dark:text-zinc-200"
-            >
-              Catatan (Opsional)
-            </label>
-
+          <label className="block space-y-1.5 text-body-xs font-label font-semibold text-text-primary">
+            <span>Pesan atau Kebutuhan Konsultasi *</span>
             <textarea
-              id="notes"
               name="notes"
               rows={4}
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              placeholder="Ceritakan kebutuhan atau pertanyaan sekolah Anda..."
-              aria-invalid={Boolean(fieldErrors.notes)}
-              className={`w-full resize-none rounded-lg border bg-transparent px-3.5 py-2 text-sm text-zinc-900 outline-none dark:text-zinc-100 ${
-                fieldErrors.notes
-                  ? "border-red-500 focus:border-red-600 dark:border-red-500"
-                  : "border-zinc-300 focus:border-zinc-900 dark:border-zinc-700 dark:focus:border-zinc-300"
-              }`}
+              required
+              placeholder="Ceritakan jumlah siswa, modul yang dibutuhkan, atau target jadwal implementasi..."
+              className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-body-sm font-normal text-text-primary"
             />
-            {fieldErrors.notes && (
-              <p className="mt-1 text-xs text-red-600 dark:text-red-400">
-                {fieldErrors.notes}
-              </p>
-            )}
+          </label>
+
+          <div className="flex justify-end pt-1">
+            <button
+              type="submit"
+              disabled={status === 'loading'}
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-label text-label-sm font-semibold text-on-primary hover:opacity-95 disabled:opacity-60 transition"
+            >
+              <Send className="w-4 h-4" />
+              {status === 'loading' ? 'Mengirim...' : 'Kirim Permintaan Konsultasi'}
+            </button>
           </div>
 
-          {status && (
+          {feedbackMessage && (
             <div
-              role="alert"
-              className={`rounded-lg border p-3 text-sm ${
-                statusType === "success"
-                  ? "border-green-200 bg-green-50 text-green-700 dark:border-green-900 dark:bg-green-950/30 dark:text-green-400"
-                  : "border-red-200 bg-red-50 text-red-700 dark:border-red-900 dark:bg-red-950/30 dark:text-red-400"
+              role="status"
+              className={`rounded-lg border px-4 py-3 text-body-xs ${
+                status === 'success'
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                  : 'border-red-200 bg-red-50 text-red-800'
               }`}
             >
-              {status.message_tittle && (
-                <p className="font-semibold">{status.message_tittle}</p>
-              )}
-              {status.message && <p>{status.message}</p>}
-              {status.errors && status.errors.length > 0 && (
-                <ul className="mt-1 list-disc space-y-0.5 pl-4">
-                  {status.errors.map((err, idx) => (
-                    <li key={`${err.field}-${idx}`}>{err.message}</li>
-                  ))}
-                </ul>
-              )}
+              {feedbackTitle && <p className="font-label font-semibold">{feedbackTitle}</p>}
+              <p className="mt-0.5">{feedbackMessage}</p>
             </div>
           )}
-
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-on-primary transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {isSubmitting ? "Mengirim..." : "Kirim Permintaan Konsultasi"}
-          </button>
         </form>
       </div>
     </section>
-  );
+  )
 }
