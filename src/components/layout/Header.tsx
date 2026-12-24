@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { Layers, Menu, X } from 'lucide-react'
+import Image from 'next/image'
+import { Menu, X } from 'lucide-react'
 
 const NAV_LINKS = [
   { label: 'Tentang Kami', href: '#tentang' },
@@ -17,11 +18,16 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 bg-surface/95 backdrop-blur-md border-b border-border">
       <div className="max-w-7xl mx-auto h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-        <a href="#" className="flex items-center gap-2.5 shrink-0">
-          <span className="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center">
-            <Layers className="w-4 h-4" />
-          </span>
-          <span className="text-lg font-bold tracking-tight text-text-primary">
+        <a href="#" className="flex items-center gap-3 shrink-0">
+          <Image
+            src="/images/sims-app-icon.png"
+            alt="Logo SIMS"
+            width={40}
+            height={40}
+            priority
+            className="w-10 h-10 rounded-xl object-contain shrink-0"
+          />
+          <span className="font-display text-xl font-bold tracking-tight text-text-primary">
             SIMS
           </span>
         </a>

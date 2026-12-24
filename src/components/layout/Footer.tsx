@@ -1,5 +1,15 @@
+import Image from 'next/image'
 import Link from 'next/link'
-import { Layers, MessageSquare, Mail, MapPin, Globe } from 'lucide-react'
+import { MessageSquare, Mail, MapPin, Globe, Clock } from 'lucide-react'
+
+const CONTACT_INFO = {
+  whatsapp: '+62 812-2890-4410',
+  whatsappHref: 'https://wa.me/6281228904410',
+  email: 'halo@sims-edtech.id',
+  address: 'Jl. Pemuda No. 114, Semarang, Jawa Tengah 50132',
+  hours: 'Sen–Jum 08.00–17.00 WIB • Sab 09.00–13.00 WIB',
+  website: 'dashboard.belajar.id',
+}
 
 export default function Footer() {
   return (
@@ -7,11 +17,22 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           <div className="md:col-span-4 space-y-4">
-            <a href="#" className="inline-flex items-center gap-2.5">
-              <span className="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center">
-                <Layers className="w-4 h-4" />
+            <a href="#" className="inline-flex items-center gap-3.5">
+              <Image
+                src="/images/sims-app-icon.png"
+                alt="Logo SIMS"
+                width={52}
+                height={52}
+                className="w-13 h-13 rounded-xl object-contain shrink-0 ring-1 ring-white/15"
+              />
+              <span className="leading-tight">
+                <span className="block font-display text-2xl font-bold tracking-tight text-white">
+                  SIMS
+                </span>
+                <span className="block text-xs font-medium text-slate-200">
+                  Sistem Informasi Manajemen Sekolah
+                </span>
               </span>
-              <span className="text-lg font-bold tracking-tight text-white">SIMS</span>
             </a>
             <p className="text-sm text-slate-400 leading-relaxed max-w-xs">
               Solusi teknologi digital untuk membantu institusi pendidikan mengelola administrasi dan operasional sekolah secara lebih efektif dan terintegrasi.
@@ -44,21 +65,29 @@ export default function Footer() {
           <div className="md:col-span-3 space-y-3">
             <h3 className="text-sm font-semibold text-white">Hubungi Kami</h3>
             <ul className="space-y-2.5 text-xs">
-              <li className="flex items-center gap-2">
-                <MessageSquare className="w-4 h-4 text-sky-400 shrink-0" />
-                <span>[Nomor Whatsapp Resmi]</span>
+              <li className="flex items-start gap-2">
+                <MessageSquare className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                <a href={CONTACT_INFO.whatsappHref} target="_blank" rel="noreferrer" className="hover:text-white transition">
+                  {CONTACT_INFO.whatsapp}
+                </a>
               </li>
-              <li className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-sky-400 shrink-0" />
-                <span>[Alamat Email Resmi]</span>
+              <li className="flex items-start gap-2">
+                <Mail className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                <a href={`mailto:${CONTACT_INFO.email}`} className="hover:text-white transition">
+                  {CONTACT_INFO.email}
+                </a>
               </li>
-              <li className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-sky-400 shrink-0" />
-                <span>[Alamat Perusahaan]</span>
+              <li className="flex items-start gap-2">
+                <MapPin className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                <span>{CONTACT_INFO.address}</span>
               </li>
-              <li className="flex items-center gap-2">
-                <Globe className="w-4 h-4 text-sky-400 shrink-0" />
-                <span>[Media Sosial Resmi]</span>
+              <li className="flex items-start gap-2">
+                <Clock className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                <span>{CONTACT_INFO.hours}</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <Globe className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                <span>{CONTACT_INFO.website}</span>
               </li>
             </ul>
           </div>

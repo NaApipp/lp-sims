@@ -5,6 +5,14 @@ import { MessageSquare, Mail, MapPin, Clock, Send } from 'lucide-react'
 
 const API_ENDPOINT = 'https://api-sims-v2.vercel.app/api/message'
 
+const CONTACT_DETAILS = {
+  whatsapp: '+62 812-2890-4410',
+  whatsappHref: 'https://wa.me/6281228904410',
+  email: 'halo@sims-edtech.id',
+  address: 'Jl. Pemuda No. 114, Sekayu, Semarang Tengah, Jawa Tengah 50132',
+  hours: 'Senin – Jumat, 08.00 – 17.00 WIB (Sabtu: 09.00 – 13.00 WIB)',
+}
+
 interface CreateMessagePayload {
   fullName: string
   contact: string
@@ -105,28 +113,44 @@ export default function ContactSection() {
               <MessageSquare className="w-4 h-4 text-primary mt-0.5 shrink-0" />
               <div className="text-xs">
                 <p className="font-medium text-text-secondary">Whatsapp</p>
-                <p className="font-semibold text-text-primary mt-0.5">[Nomor Whatsapp Resmi]</p>
+                <a
+                  href={CONTACT_DETAILS.whatsappHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-text-primary hover:text-primary transition-colors mt-0.5 inline-block"
+                >
+                  {CONTACT_DETAILS.whatsapp}
+                </a>
               </div>
             </div>
             <div className="py-4 flex items-start gap-3">
               <Mail className="w-4 h-4 text-primary mt-0.5 shrink-0" />
               <div className="text-xs">
                 <p className="font-medium text-text-secondary">Email</p>
-                <p className="font-semibold text-text-primary mt-0.5">[Alamat Email Resmi]</p>
+                <a
+                  href={`mailto:${CONTACT_DETAILS.email}`}
+                  className="font-semibold text-text-primary hover:text-primary transition-colors mt-0.5 inline-block"
+                >
+                  {CONTACT_DETAILS.email}
+                </a>
               </div>
             </div>
             <div className="py-4 flex items-start gap-3">
               <MapPin className="w-4 h-4 text-primary mt-0.5 shrink-0" />
               <div className="text-xs">
                 <p className="font-medium text-text-secondary">Alamat</p>
-                <p className="font-semibold text-text-primary mt-0.5">[Alamat Perusahaan]</p>
+                <p className="font-semibold text-text-primary mt-0.5">
+                  {CONTACT_DETAILS.address}
+                </p>
               </div>
             </div>
             <div className="py-4 flex items-start gap-3">
               <Clock className="w-4 h-4 text-primary mt-0.5 shrink-0" />
               <div className="text-xs">
                 <p className="font-medium text-text-secondary">Jam Operasional</p>
-                <p className="font-semibold text-text-primary mt-0.5">[Jam Operasional]</p>
+                <p className="font-semibold text-text-primary mt-0.5">
+                  {CONTACT_DETAILS.hours}
+                </p>
               </div>
             </div>
           </div>
