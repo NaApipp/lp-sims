@@ -200,7 +200,6 @@ export default function ContactSection() {
                 <option value="SD">SD / MI</option>
                 <option value="SMP">SMP / MTs</option>
                 <option value="SMA">SMA / MA</option>
-                <option value="SMK">SMK</option>
                 <option value="YAYASAN">Yayasan</option>
               </select>
             </label>
